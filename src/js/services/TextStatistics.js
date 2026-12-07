@@ -13,9 +13,12 @@ export class TextStatistics {
       'Siffror: ' + analyzer.getNumberCount(),
       'Genomsnittlig ordlängd: ' + analyzer.getAverageWordLength(),
       'Ord per mening: ' + analyzer.getAverageWordsPerSentence(),
-      'Längsta ord: ' + (analyzer.getLongestWords().join(', ') || 'Inga ord'),
-      'Kortaste ord: ' + (analyzer.getShortestWords().join(', ') || 'Inga ord'),
-      'Vanligaste ord: ' + (analyzer.getMostCommonWords().join(', ') || 'Inga ord'),
+      'Längsta ord: ' + this.#formatWordsOrFallback(analyzer.getLongestWords()),
+      'Kortaste ord: ' + this.#formatWordsOrFallback(analyzer.getShortestWords()),
+      'Vanligaste ord: ' + this.#formatWordsOrFallback(analyzer.getMostCommonWords())
     ]
+  }
+  #formatWordsOrFallback(words) {
+    return words.join(', ') || 'Inga ord'
   }
 }
