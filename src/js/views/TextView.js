@@ -28,12 +28,12 @@ export class TextView {
   }
 
   renderErrors(validationErrors) {
-    const errorMessage = validationErrors.map((err) => err.errorMessage).join(' ')
-    this.#renderRows([errorMessage])
+    const errorMessage = validationErrors.map((validationError) => validationError.errorMessage)
+    this.#renderRows(errorMessage)
   }
 
-  renderStatistics(rows) {
-    this.#renderRows(rows)
+  renderStatistics(statisticsRows) {
+    this.#renderRows(statisticsRows)
   }
 
   renderResetMessage() {
